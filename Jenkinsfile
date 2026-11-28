@@ -33,15 +33,15 @@ pipeline {
 
         stage('Tests') {
             environment {
-                DB_HOST = 'ev_database'
-                DB_USERNAME = 'postgres'
+                SPRING_DATASOURCE_URL = 'jdbc:postgresql://ev_database:5432/ev_routing'
+                SPRING_DATASOURCE_USERNAME = 'postgres'
             }
 
             steps {
                 withCredentials([
                     string(
                         credentialsId: 'postgres-password',
-                        variable: 'DB_PASSWORD'
+                        variable: 'SPRING_DATASOURCE_PASSWORD'
                     )
                 ]) {
                     sh './mvnw test'
