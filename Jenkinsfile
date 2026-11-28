@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -11,7 +10,6 @@ pipeline {
     }
 
     stages {
-
         stage('Checkout') {
             steps {
                 checkout scm
@@ -34,9 +32,16 @@ pipeline {
         }
 
         stage('Tests') {
+            environment {
+                DB_HOST = 'ev_database'
+                DB_USERNAME = 'postgres'
+                DB_PASSWORD = credentials('postgres-password')
+            }
+
             steps {
                 sh './mvnw test'
             }
+
             post {
                 always {
                     junit allowEmptyResults: true,
