@@ -35,11 +35,17 @@ pipeline {
             environment {
                 DB_HOST = 'ev_database'
                 DB_USERNAME = 'postgres'
-                DB_PASSWORD = credentials('postgres-password')
             }
 
             steps {
-                sh './mvnw test'
+                withCredentials([
+                    string(
+                        credentialsId: 'postgres-password',
+                        variable: 'DB_PASSWORD'
+                    )
+                ]) {
+                    sh './mvnw test'
+                }
             }
 
             post {
