@@ -29,6 +29,7 @@ pipeline {
         stage('Build') {
             steps {
                 sh './mvnw clean compile'
+                sh 'exit 1'
             }
         }
     }
